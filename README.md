@@ -1,6 +1,6 @@
 # OpenFS
 
-<img width="800" height="800" alt="OpenFS_icon" src="https://github.com/user-attachments/assets/c50ae54c-0bd8-4660-ae77-04931f6972a8" />
+<img width="200" height="200" alt="OpenFS_icon" src="https://github.com/user-attachments/assets/c50ae54c-0bd8-4660-ae77-04931f6972a8" />
 
 
 https://github.com/user-attachments/assets/edbd164e-639d-4039-8662-953a16c953fe
