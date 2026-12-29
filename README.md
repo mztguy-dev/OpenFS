@@ -1,5 +1,14 @@
 # OpenFS
 
+<img width="800" height="800" alt="OpenFS_icon" src="https://github.com/user-attachments/assets/c50ae54c-0bd8-4660-ae77-04931f6972a8" />
+
+
+https://github.com/user-attachments/assets/edbd164e-639d-4039-8662-953a16c953fe
+
+<img width="1919" height="990" alt="Captura de pantalla 2026-12-29 174210" src="https://github.com/user-attachments/assets/beea6729-7897-46fc-a9be-d194e2c38a2f" />
+<img width="1493" height="840" alt="Captura de pantalla 2026-12-29 144437" src="https://github.com/user-attachments/assets/0ad98829-23d2-42a2-906e-a1532f4b0637" />
+
+
 An original flight simulator written in Rust, started from its own launcher. It
 contains no code or assets of Microsoft Flight Simulator. If you have Flight Simulator
 2004 (FS9) or Flight Simulator X (FSX) installed, the game reads its terrain, sky,
