@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenFS
+Comment=An open flight simulator
+Exec=openfs-launcher
+Icon=openfs
+Categories=Game;Simulation;
+StartupWMClass=openfs-launcher

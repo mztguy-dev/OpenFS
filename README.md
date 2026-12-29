@@ -1,2 +1,270 @@
 # OpenFS
-Flight sim engine built in Rust, with FS2004 and FSX integration
+
+An original flight simulator written in Rust, started from its own launcher. It
+contains no code or assets of Microsoft Flight Simulator. If you have Flight Simulator
+2004 (FS9) or Flight Simulator X (FSX) installed, the game reads its terrain, sky,
+airports, aircraft and sounds from there while it runs. None of it comes with OpenFS,
+and nothing in those folders is changed. Without either, you can fly over satellite
+imagery from the internet.
+
+You fly any of FS9's 24 aircraft, or the add-on aircraft you have, over the FS9 world, from the Wright Flyer to
+the Boeing 747, a glider and two helicopters, from any airport with a runway. The sky is ray-traced from
+the position of the sun, with volumetric clouds, fog and real shadows. Flights
+start at Seattle-Tacoma (KSEA) until you choose
+another one. OpenFS also has a small generated landscape of its own.
+
+## Install
+
+| File | For |
+| --- | --- |
+| `OpenFS-<version>-setup.exe` | 64-bit Windows 10 and 11. It asks whether OpenFS is only for you or for all users of the computer. |
+| `OpenFS-<version>-windows.zip` | The same without an installer: unpack it and start `openfs-launcher.exe`. |
+| `openfs_<version>_amd64.deb` | Ubuntu 24.04, Debian 13 and later: `sudo apt install ./openfs_<version>_amd64.deb` |
+| `OpenFS-<version>-x86_64.AppImage` | Other Linux systems of the same age. Allow it to run as a program and start it. |
+| `OpenFS-<version>.apk` | Android 8 and later, with Vulkan graphics (nearly every phone since Android 10). Allow the installation from this source when Android asks. |
+
+Every package has one shortcut, for the launcher. The programs are not signed by a
+company, so Windows may warn before the first start. Removing OpenFS leaves your settings.
+
+**On phones** the launcher and the flight are in one app. Satellite imagery needs nothing
+else. To fly FS9's or FSX's world and aircraft, copy the simulator's folder to
+`Download/OpenFS/FS9` or `Download/OpenFS/FSX` with any file manager or a computer, and
+start OpenFS again. The **Directories** page shows where the files of OpenFS are.
+
+## Build and run on Windows
+
+You need Rust from <https://rustup.rs> and the Visual Studio Build Tools with
+"Desktop development with C++". Then, in this folder:
+
+```powershell
+cargo build --release
+.\target\release\openfs-launcher.exe
+```
+
+The launcher starts `openfs.exe`, so keep both programs in the same folder, with
+the `assets` folder next to them. You
+can also start the game directly; `cargo run --release -p openfs -- --help`
+lists its options.
+
+Run the tests with `cargo test --workspace`. On Linux, `packaging/build.sh` makes the
+Windows and Linux packages, and `packaging/android.sh` the one for Android. Both files
+say what they need.
+
+## First flight
+
+1. Press **Fly Now!** in the launcher. The first time, it needs a while to go through
+   FS9's scenery files. It keeps notes, so later starts are quick.
+2. Press **F4** for full throttle. Steer with **Left** and **Right**.
+3. At about 60 knots in the Cessna, more in heavier aircraft, hold **Down** gently to lift off.
+4. Follow the arrow at the top to the next airport. **N** picks another one.
+5. To land, slow to about 65 knots in the Cessna with flaps (**F7**), pull the throttle back
+   (**Page Down** or **F1**), and brake with **B** once you are down.
+
+| Key | Action |
+| --- | --- |
+| Up / Down | Nose down / nose up |
+| Left / Right | Bank, and steer on the ground |
+| Z / X | Rudder left / right |
+| F1 / F2 / F3 / F4 | Throttle idle / less / more / full |
+| F6 / F7 | Flaps up / down one notch |
+| G | Landing gear up / down |
+| / | Spoilers |
+| Home / End | Trim nose down / nose up |
+| . | Wheel brakes, and with Ctrl the parking brake |
+| S | Next view |
+| F9 / V | 2D cockpit / virtual cockpit |
+| D / Shift+D | Drone outside / inside |
+| F / C | Free camera / cinematic |
+| I J K L, U O | Move the drone or free camera |
+| Shift+1 to Shift+9 | Panel windows, such as the radios or the GPS |
+| Ctrl+Shift+U | Hide or show the interface |
+| Mouse drag, wheel | Look around, zoom |
+| Shift+F2 | Full reverse thrust on or off (the Back button of a gamepad) |
+| Ctrl+R | Replay |
+| Ctrl+1 to Ctrl+6 | Your six camera slots |
+| Y | Slew mode, with the keys of FS9 |
+| W / Shift+W | Wing view and your own cameras / change them |
+| H, Alt+Enter, Esc | Keys, full screen, menu |
+
+These are the defaults, close to those of FS9. **Settings > Controls** changes all of
+them, for the keyboard, joystick buttons and joystick axes, and is also in the menu
+during a flight. Press **H** to see the keys that are set now.
+
+In a helicopter, **Page Up** and **Page Down** raise and lower it, and the arrow
+keys tilt it. The glider starts in the air.
+
+**Slew mode** moves the aircraft without flying it: 8 and 2 forward and back, 4 and 6
+sideways, 1 and 3 turn, Q and A up and down, 5 stops, and Ctrl+Space levels it.
+
+**Reverse thrust** works on the ground. It takes 2 seconds to 50 % and 0.7 seconds more to its limit of
+95 %. Its sound is at its loudest from 70 %, and the engines get a little quieter meanwhile.
+
+**Replay** (Ctrl+R) shows the last 20 minutes of the flight from any camera, at several speeds. You can go on
+flying from any moment of it.
+
+**Window views** look out through a cabin window or from the cockpit with its sounds. The six slots start with
+the left and right window, left and right wing, behind the wing and the tail, and each can be changed.
+
+**Your own cameras** (Shift+W) are fixed to the aircraft where you put them, with their
+own zoom and shaking. The first one looks along the wing.
+
+## Gamepads
+
+A gamepad is assigned by itself as soon as it is plugged in: Xbox-type gamepads, and those
+of PlayStation. Its left stick flies, the right one looks around, the triggers are the
+rudder, and the shoulder buttons take away and give power. A brakes, B is the landing
+gear, X the spoilers, Y the next view, Start the menu, and Back pauses. The cross has the
+flaps up and down and the trim left and right. **Settings > Controls** changes any of it,
+and **Assign Gamepad Automatically** there brings all of it back.
+
+## Touchscreens
+
+Touch the screen during a flight, and controls for fingers appear: a stick, the
+throttle, rudder, flaps, brakes, and gear and spoilers where there are some. Pull the
+throttle below its end to reverse the thrust of jets. A finger anywhere else turns the
+view, and two zoom. **Menu** has their size and transparency, and **Hide** takes
+everything away. They leave when you press a key. Without a touchscreen they never show.
+
+## Cockpits
+
+Aircraft bring their own panels, virtual cockpits and gauges. Click on switches and knobs
+with the mouse, and turn knobs with the wheel. The autopilot, radios, lights, engines, fuel
+and electricity behind them are OpenFS's own. Gauges in `.gau` files are 32-bit Windows
+programs. OpenFS runs them in an interpreter, so they can reach neither your files nor
+your system. Some add-on aircraft have no virtual cockpit; they use their 2D panel.
+
+What was read for an aircraft is kept in one compressed file in `%APPDATA%\OpenFS\aircraft`,
+for the last 60 aircraft. You can delete that folder at any time.
+
+## Time and weather
+
+**Weather and Time** in the launcher, or the menu (Esc) during a flight. **Real time** puts the sun, the moon and the stars where they are over that
+place now. **Real weather** takes wind, clouds, rain, snow, storms, temperature, pressure
+and visibility from the report (METAR) of the airport nearest to you. The reports come from
+[aviationweather.gov](https://aviationweather.gov/data/api/) of the US National Weather
+Service, which is told about where you are flying. It needs the internet, and without it
+the weather stays as it was. **By date** picks the season that fits the day and the place.
+
+## Add-ons
+
+- **Aircraft**: every aircraft in FS9's `Aircraft` folder is found by itself. For
+  aircraft kept somewhere else, press **Add aircraft folder...** on the Add-ons
+  page. They are used from where they are. Aircraft without a panel are made for airport
+  traffic and are only listed under **All, with airport traffic**.
+- **Scenery**: what is switched on in FS9's own Scenery Library is used, and so are the
+  folders in `Addon Scenery` that FS9 does not list yet. The **Add-ons** page
+  switches those on and off, and adds scenery from other folders.
+
+## Flight Simulator X
+
+Choose the folder of FSX on the **Directories** page, and **FSX** as the scenery type of a
+flight. FSX's landscape, airports, buildings, aircraft, virtual cockpits and gauges are then
+used. This is new: Seattle, the Cessna 172 and the Boeing 737-800 were looked at closely,
+other places and aircraft less or not at all. Moving maps and the GPS stay empty.
+
+**Install from discs or Steam...** on the same page starts the setup program of your own FS9
+or FSX discs from their .iso images: directly on Windows, in Wine on Linux, and in Winlator
+on Android. On Linux and Android it can also get FSX: Steam Edition with your own Steam
+account. **This part has not been tried with real discs yet.** After an installation from FSX discs, flights
+in FSX's world end after 30 minutes until you tick that FSX says that it is activated.
+
+## Satellite imagery
+
+Choose **Satellite** as the scenery type of a flight. The ground is then made of
+real pictures and heights that arrive while you fly, with 30,799 airports. This needs the
+internet but not FS9. Pictures and maps are only kept in memory, never on the disk.
+
+Buildings, terminals, taxiways, aprons and trees stand where they really are. Their outlines and heights
+come from open maps, which OpenFS takes in their newest monthly edition. A height that nobody
+has entered is guessed from the size and use of the building. Walls are pictures made by OpenFS, and roofs have the
+colour that they have from above. Trees also grow where the pictures show woods. **Autogen density** sets how many there are
+and how far away they are drawn.
+
+| What | From | Terms |
+| --- | --- | --- |
+| Aerial pictures of the United States, about 2 m | USGS The National Map | Public domain |
+| Pictures of the rest of the world, about 10 m | [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024) | CC BY-NC-SA 4.0: **not for commercial use** |
+| Heights | Terrain Tiles on AWS (Mapzen, USGS, SRTM and others) | Credit the sources |
+| Buildings, taxiways, aprons, trees and water | [Overture Maps Foundation](https://overturemaps.org), with © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL: credit the sources |
+| Airports, in `assets/airports.tsv` | [OurAirports](https://ourairports.com/data/) | Public domain |
+
+If you have an account at a map service, **Settings > General** takes the address of its
+tiles instead, such as `https://example.com/tiles/{z}/{x}/{y}.jpg`.
+
+## Display settings
+
+**Settings > Display** in the launcher has the same kinds of settings as FS9, from
+mesh complexity to lens flare, and five ready-made qualities from ultra low to
+ultra high. **Scenery complexity** is for the buildings that FS9 places at airports
+and in cities, and **Autogen density** for the houses and trees around them. If the game is slow, start with a lower global quality. The clouds
+cost the most. During a flight, press **Esc** and choose **Display settings** to
+see changes at once.
+
+On the **Hardware** tab, **Full-screen resolution** sets the size of the screen while
+OpenFS fills it. **Hold the frame rate** lowers the 3D resolution while the
+graphics card cannot keep up, and raises it again when it can. **Show the frame
+rate** puts both numbers at the top of the window.
+
+## Source layout
+
+- `crates/launcher`: the launcher window, saved settings, starting the game
+- `crates/phone`: both in one window, for Android
+- `packaging`: installers and packages
+- `third_party`: a changed library that Android needs for gamepads
+- `crates/game`: the simulator
+  - `flight.rs`: flight model, wheels and crashes
+  - `spec.rs`: what makes each type of aircraft fly differently
+  - `audio.rs`: engine, wind and other sounds
+  - `world.rs`: landscape height, forests and airfields
+  - `terrain.rs`: cuts the landscape into tiles
+  - `models.rs`, `mesh.rs`: the aircraft and buildings, made in code
+  - `render.rs`, `shaders/world.wgsl`: 3D graphics
+  - `atmosphere.rs`, `cloud_noise.rs`, `effects.rs`, `shaders/`: sky, clouds, fog and lens
+  - `shadow_map.rs`: shadows of the sun
+  - `earth.rs`: places, heights and airports of the FS9 world for the flight
+  - `ground.rs`, `airports.rs`, `sky.rs`: draw FS9's ground, airports and sky
+  - `objects.rs`: FS9's buildings, houses and trees
+  - `earth_view.rs`, `loader.rs`: prepare that in the background while flying
+  - `touch.rs`: controls for fingers
+  - `cockpit.rs`, `panel_view.rs`: the aircraft's systems, gauges and panel windows
+  - `views.rs`, `own_cameras.rs`, `window_view.rs`, `shake.rs`: the cameras
+  - `replay.rs`: records flights
+  - `town.rs`: buildings, taxiways and trees of the satellite world
+  - `slew.rs`, `trails.rs`: slew mode; contrails, spray and smoke
+  - `instruments.rs`: OpenFS's own instrument panel
+  - `app.rs`: window, keyboard and views
+  - `fs9.rs`: shows an aircraft read from FS9 files
+- `crates/gauges`: panels, XML gauges, `.gau` gauges, and the systems they read
+- `crates/stream`: fetches satellite pictures and heights, and keeps them in memory
+- `assets`: the list of airports and OpenFS's own runway textures; `tools` has the scripts that made them
+- `crates/settings`: display settings, control assignments, joysticks and screen sizes, shared by both programs
+- `crates/formats`: what OpenFS reads from an FS9 installation
+  - `aircraft.rs`, `cfg.rs`: aircraft folders and settings files
+  - `sound.rs`, `wav.rs`: which sounds an aircraft makes, and the recordings
+  - `mdl.rs`, `mdlx.rs`: 3D models with moving parts, of FS9 and FSX
+  - `fsx.rs`, `ptc.rs`: terrain of FSX
+  - `bmp.rs`: textures, including DXT-compressed ones
+  - `pack.rs`: the compressed file of an aircraft
+  - `scenery.rs`: all scenery areas together, as `scenery.cfg` layers them
+  - `raster.rs`, `vector.rs`, `grid.rs`: heights, land types, coasts and roads
+  - `objects.rs`, `autogen.rs`: what stands on the ground, and where
+  - `airport.rs`: runways, taxiways, aprons and airport names
+
+Settings, notes about the scenery files and the log of the last flight are in `%APPDATA%\OpenFS`.
+
+## Not there yet
+
+- Weight, engines, wings, flaps and wheels come from `aircraft.cfg`, but the flight
+  model is that of OpenFS. The `.air` file is not read.
+- VOR, ILS and NDB stations, and the map pages of the GPS. The radios tune, but receive nothing.
+- Add-ons that change FS9 itself while it runs, or that need FSUIPC or other modules.
+- Lit windows and city lights at night, and taxiway signs.
+- A few kinds of objects in scenery made for older versions of Flight Simulator, such as edge lights. Most of it shows.
+- Buildings of the satellite world that are more than 9 km away.
+- Some houses and trees of FSX, and the maps and a few values of its gauges.
+
+## Licences
+
+Facts about FSX's files come from [flightsimlib](https://github.com/seanisom/flightsimlib) by Sean Isom (MIT, see
+`licenses/flightsimlib.txt`). `third_party/README.md` has what OpenFS changed in the
+library `android-activity`.

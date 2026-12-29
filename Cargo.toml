@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+exclude = ["third_party"]
+members = ["crates/formats", "crates/game", "crates/gauges", "crates/launcher", "crates/phone", "crates/settings", "crates/stream"]
+
+[workspace.package]
+version = "0.14.0"
+edition = "2024"
+
+[workspace.dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+cpal = "0.18"
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+openfs-formats = { path = "crates/formats" }
+openfs-gauges = { path = "crates/gauges" }
+openfs-settings = { path = "crates/settings" }
+openfs-stream = { path = "crates/stream" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Dependencies are always optimized so that debug builds stay flyable.
+[profile.dev.package."*"]
+opt-level = 2
+
+[patch.crates-io]
+android-activity = { path = "third_party/android-activity" }
+
+[profile.release]
+lto = "thin"
+strip = true
