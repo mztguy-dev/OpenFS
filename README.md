@@ -14,11 +14,7 @@ the position of the sun, with volumetric clouds, fog and real shadows. Flights
 start at Seattle-Tacoma (KSEA) until you choose
 another one, and at a gate, on an apron, on a runway or on the approach, as you like.
 
-<img width="200" height="200" alt="OpenFS_icon" src="https://github.com/user-attachments/assets/c50ae54c-0bd8-4660-ae77-04931f6972a8" />
-
-
-https://github.com/user-attachments/assets/edbd164e-639d-4039-8662-953a16c953fe
-
+<img width="1024" height="1024" alt="aethersimulations-icon" src="https://github.com/user-attachments/assets/0d15865b-d9bf-4f00-afe0-43323b89b694" />
 <img width="1919" height="990" alt="Captura de pantalla 2026-12-29 174210" src="https://github.com/user-attachments/assets/beea6729-7897-46fc-a9be-d194e2c38a2f" />
 <img width="1493" height="840" alt="Captura de pantalla 2026-12-29 144437" src="https://github.com/user-attachments/assets/0ad98829-23d2-42a2-906e-a1532f4b0637" />
 
